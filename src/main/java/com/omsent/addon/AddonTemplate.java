@@ -6,10 +6,12 @@ import meteordevelopment.meteorclient.addons.GithubRepo;
 import meteordevelopment.meteorclient.addons.MeteorAddon;
 import meteordevelopment.meteorclient.systems.modules.Category;
 import meteordevelopment.meteorclient.systems.modules.Modules;
-import meteordevelopment.meteorclient.utils.player.ChatUtils;
 
 public class AddonTemplate extends MeteorAddon {
-    public static final Category CATEGORY = new Category("oms addon");
+    public static final Category CATEGORY = new Category("oms Addon Public");
+    public static final Category CATEGORY_SETTING = new Category("oms Addon Setting");
+
+    
     @Override
     public void onInitialize() {
 
@@ -19,7 +21,6 @@ public class AddonTemplate extends MeteorAddon {
         Modules.get().add(new AntiLag());
         Modules.get().add(new TPBot());
         Modules.get().add(new NoLoadScreen());
-        //Modules.get().add(new Info());
         Modules.get().add(new Predict());
         Modules.get().add(new AutoUseTimer());
         Modules.get().add(new Follower());
@@ -34,8 +35,12 @@ public class AddonTemplate extends MeteorAddon {
         Modules.get().add(new SetVel_qwq());
         Modules.get().add(new ChatEncrypt());
         Modules.get().add(new AutoEz());
-        //Modules.get().add(new FaceBlocker());
-        //Modules.get().add(new AutoSwingGate());
+        Modules.get().add(new SurroundHelper());
+
+        // Setting import
+
+        Modules.get().add(new Setting_TargetSearchSetting());
+
         if(DebugUtils.isDebugMode()) {
             String outputText;
             int outpoutCount;
@@ -54,15 +59,12 @@ public class AddonTemplate extends MeteorAddon {
                 System.out.println(outputText);
             }
         }
-
-        // Commands
-
-        // HUD
     }
 
     @Override
     public void onRegisterCategories() {
         Modules.registerCategory(CATEGORY);
+        Modules.registerCategory(CATEGORY_SETTING);
     }
 
     @Override
@@ -74,6 +76,5 @@ public class AddonTemplate extends MeteorAddon {
     public GithubRepo getRepo() {
         return new GithubRepo("omsent", "omsent_addon");
     }
-
 
 }

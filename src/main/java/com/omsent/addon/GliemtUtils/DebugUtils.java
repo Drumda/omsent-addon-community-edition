@@ -9,11 +9,8 @@ import java.util.List;
  */
 public final class DebugUtils {
 
-    private DebugUtils() {
-        // 私有构造器，防止实例化
-    }
+    private DebugUtils() {}
 
-    // 检测当前是否为调试模式
     public static boolean isDebugMode() {
         RuntimeMXBean runtimeMXBean = ManagementFactory.getRuntimeMXBean();
         List<String> arguments = runtimeMXBean.getInputArguments();
@@ -25,5 +22,11 @@ public final class DebugUtils {
             }
         }
         return false;
+    }
+
+    public static void outputDebugLog(String message) {
+        if (isDebugMode()) {
+            GLogUtils.log_debug(message);
+        }
     }
 }

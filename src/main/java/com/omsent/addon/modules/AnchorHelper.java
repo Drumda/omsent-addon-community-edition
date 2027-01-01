@@ -1,6 +1,7 @@
 package com.omsent.addon.modules;
 
 import com.ibm.icu.util.Output;
+
 import com.omsent.addon.NModule;
 import com.omsent.addon.Utils.NInvUtils;
 import meteordevelopment.meteorclient.events.render.Render3DEvent;
@@ -32,18 +33,15 @@ public class AnchorHelper extends NModule {
     private final SettingGroup sgGeneral = settings.getDefaultGroup();
     private final SettingGroup sgRender = settings.createGroup("Render");
 
-    // 渲染锚列表
     private final List<RenderAnchor> renderAnchors = new ArrayList<>();
 
-    // 仅限该模块的公开性变量
     int private_anchorSlot = 0;
     boolean ModuleClose;
 
-    // 渲染锚类
     private static class RenderAnchor {
         public final BlockPos pos;
         public int life;
-        public static final int MAX_LIFE = 40; // 最大生命周期（刻）
+        public static final int MAX_LIFE = 40;
 
         public RenderAnchor(BlockPos pos) {
 

@@ -1,19 +1,21 @@
 package com.omsent.addon.modules;
 
+import java.util.Random;
+
 import com.omsent.addon.NModule;
+
 import meteordevelopment.meteorclient.events.entity.EntityRemovedEvent;
-import meteordevelopment.meteorclient.settings.*;
+import meteordevelopment.meteorclient.settings.IntSetting;
+import meteordevelopment.meteorclient.settings.Setting;
+import meteordevelopment.meteorclient.settings.SettingGroup;
+import meteordevelopment.meteorclient.settings.StringSetting;
 import meteordevelopment.meteorclient.utils.entity.EntityUtils;
 import meteordevelopment.orbit.EventHandler;
 import net.minecraft.entity.player.PlayerEntity;
 
-import java.util.Random;
-
-import static meteordevelopment.meteorclient.MeteorClient.mc;
-
 public class AutoEz extends NModule {
     private static final AutoEz INSTANCE = new AutoEz();
-    public static _34782758972479_String = "欢迎各位 skider 前来skid乐乐乐乐乐";
+    public static String _34782758972479 = "欢迎各位 skider 前来skid乐乐乐乐乐";
     public static AutoEz getInstance() { return INSTANCE; }
 
     private static final String RANDOM_CHARS = "123456789abcdefghijklmnopqrstuvwxyz";
